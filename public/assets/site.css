@@ -123,3 +123,26 @@ figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap
   .works { grid-template-columns: 1fr; }
   .timeline li { grid-template-columns: 4.35rem 1fr; gap: .45rem; }
 }
+
+.main-nav a[aria-current] { color: var(--green); font-weight: 700; text-decoration: underline; }
+.home-index { border-top: 1px solid var(--line); }
+.home-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: .75rem; }
+.home-links a { display: grid; gap: .35rem; border: 1px solid var(--line); padding: 1.05rem; background: var(--sheet); text-decoration: none; }
+.home-links a:hover { border-color: var(--green); }
+.home-links a:hover strong { text-decoration: underline; }
+.home-links strong { font: 1.55rem var(--serif); }
+.home-links span { color: var(--muted); }
+.page h1, .entry h1 { margin-block: .65rem 1.1rem; font-size: clamp(2.65rem, 6.2vw, 5rem); line-height: 1.04; }
+#soy.page, #kaynaklar.page { border-top: 0; }
+.entry { min-height: 65vh; }
+.breadcrumb { margin-bottom: 1.65rem; }
+.entry-intro { color: var(--muted); font-size: 1.15rem; }
+.entry-body { margin-top: 1.65rem; max-width: 64ch; }
+.entry-body :is(p, ul, dl) { margin-block: 1rem; }
+.entry-body h2 { font-size: 1.8rem; margin-top: 1.75rem; }
+.entry-body dt { font-weight: 700; }
+.entry-body dd { margin: 0 0 .6rem; color: var(--muted); }
+.works h3 a, .record-list h3 a, .source-list h2 a { color: var(--ink); text-decoration-thickness: 1px; }
+.works h3 a:hover, .record-list h3 a:hover, .source-list h2 a:hover { text-decoration-thickness: 2px; }
+.record-list h3 a { display: inline; margin: 0; }
+.source-list h2 { margin-bottom: .5rem; font-size: clamp(1.4rem, 2vw, 1.85rem); }

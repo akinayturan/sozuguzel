@@ -1,29 +1,39 @@
 # Sözügüzel Aile Arşivi
 
-Sözügüzel ailesinin soy araştırmasını, Fatih devrinin veziri Saruca Paşa’nın tarihini, mimari eserleri ve vakıf kayıtlarını bir araya getiren Türkçe statik site.
+Sözügüzel ailesinin soy araştırmasını, Fatih devrinin veziri Saruca Paşa’nın tarihini, mimari eserleri ve vakıf kayıtlarını bir araya getiren Türkçe site.
 
 ## Yerel önizleme
 
 ```sh
-python3 -m http.server 8080 --directory public
+npm run build
+python3 -m http.server 8787 --directory dist
 ```
 
-<http://localhost:8080> adresini açın. Site derleme veya paket kurulumu gerektirmez.
+<http://localhost:8787> adresini açın. Derleme Node.js 20 ve üzeriyle, harici paket kurulumu olmadan çalışır.
 
 ## Cloudflare Pages
 
-Berna hesabındaki Cloudflare Pages projesini `akinayturan/sozuguzel` GitHub deposuna bağlayın.
+Berna Account içindeki Cloudflare Pages projesi için hedef GitHub deposu `akinayturan/sozuguzel`.
 
 | Ayar | Değer |
 | --- | --- |
 | Proje adı | `sozuguzel` |
 | Production branch | `main` |
 | Framework preset | None |
-| Build command | Boş |
-| Build output directory | `public` |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
 
-## Arşivi güncelleme
+## Arşive kayıt ekleme
 
-İçerik `public/index.html` dosyasındadır. Aile ağacına bir kuşak eklenirken ebeveyn ve çocuk bağlantısını destekleyen belgeyi, arşiv numarasını veya yayımlanabilir bir özeti ekleyin. Ailenin özel nüfus kayıtlarını ve belge asıllarını dağıtım klasörü dışında saklayın. Kültür varlığının fiziksel durumu, vakfın güncel sicili ve tarihî haklar için ilgili kaynak kaydını güncelleyin.
+Ana sayfa ve bölümler `content` altında yer alır. Eser, vakıf veya kaynak eklemek için `content/eserler`, `content/vakiflar` ya da `content/kaynaklar` içinde, örneğin `gelibolu-belgesi.html` adlı dosya açın. İlk satırda başlık ve kısa açıklama bulunur. Devamına kayıt metnini, belge künyesini ve bağlantılarını HTML olarak yazın.
 
-Rumelihisarı fotoğrafı Mustafa-trit20 tarafından Wikimedia Commons’ta CC BY-SA 4.0 lisansıyla yayımlandı. Fotoğraf ve yazı tiplerinin kaynak ve lisans bilgileri sitede ve `public/assets/fonts` dizininde yer alır.
+```html
+{"title":"Belgenin başlığı","description":"Belgenin kısa açıklaması","label":"Belge türü · Tarih"}
+<p>Arşiv, tasnif, dosya ve belge numarasını buraya yazın.</p>
+```
+
+Derleme her kayda ayrı bir adres verir ve ilgili bölümde otomatik olarak listeler. Örneğin kaynaklar klasöründeki bu dosyanın adresi `/kaynaklar/gelibolu-belgesi/` olur. Eserlerde `city` alanına şehir adı yazılınca şehir süzgecine eklenir. İsteğe bağlı sayısal `order` alanı kayıtların sırasını belirler.
+
+Aile ağacı `content/soy-agaci/index.html` dosyasındadır. Her yeni ebeveyn ve çocuk bağlantısını destekleyen belgenin künyesini veya yayımlanabilir özetini ekleyin. Ailenin özel nüfus kayıtlarını ve belge asıllarını dağıtım klasörü dışında saklayın. Vakfın güncel sicili ve tarihî haklar için belgeye dayanan açıklamayı ilgili kayıtta güncelleyin.
+
+Rumelihisarı fotoğrafı Mustafa-trit20 tarafından Wikimedia Commons’ta CC BY-SA 4.0 lisansıyla yayımlandı. Fotoğraf künyesi sitede, yazı tipi lisansları `public/assets/fonts` dizininde yer alır.
