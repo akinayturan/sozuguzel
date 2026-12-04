@@ -6,7 +6,8 @@ const sections = [
   { slug: 'tarihce', label: 'Tarihçe' },
   { slug: 'eserler', label: 'Eserler' },
   { slug: 'vakiflar', label: 'Vakıflar' },
-  { slug: 'kaynaklar', label: 'Kaynaklar' }
+  { slug: 'kaynaklar', label: 'Kaynaklar' },
+  { slug: 'iletisim', label: 'İletişim' }
 ];
 const collections = new Set(['eserler', 'vakiflar', 'kaynaklar']);
 const layout = await readFile('scripts/layout.html', 'utf8');
