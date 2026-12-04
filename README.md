@@ -1,6 +1,6 @@
 # Sözügüzel Aile Arşivi
 
-Sözügüzel ailesinin soy araştırmasını, Fatih devrinin veziri Saruca Paşa’nın tarihini, mimari eserleri ve vakıf kayıtlarını bir araya getiren Türkçe site.
+Sözügüzel ailesinin soy araştırmasını, Sarıca Paşa ve Oğlu Umur Bey Vakfı’nı, mimari eserleri ve Fatih devrinin mülknamelerini bir araya getiren Türkçe site.
 
 ## Yerel önizleme
 
