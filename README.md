@@ -11,17 +11,19 @@ python3 -m http.server 8787 --directory dist
 
 <http://localhost:8787> adresini açın. Derleme Node.js 20 ve üzeriyle, harici paket kurulumu olmadan çalışır.
 
-## Cloudflare Pages
+## Yayın
 
-Berna Account içindeki Cloudflare Pages projesi için hedef GitHub deposu `akinayturan/sozuguzel`.
+[Sözügüzel Aile Arşivi](https://sozuguzel.vercel.app/) Vercel’de yayımlanır. Vercel projesi GitHub’daki `akinayturan/sozuguzel` deposuna bağlıdır.
 
 | Ayar | Değer |
 | --- | --- |
 | Proje adı | `sozuguzel` |
 | Production branch | `main` |
-| Framework preset | None |
+| Framework preset | Other |
 | Build command | `npm run build` |
 | Build output directory | `dist` |
+
+Berna hesabındaki eski Cloudflare Pages adresi, aynı sayfa yolunu koruyarak Vercel adresine yönlendirir. Yönlendirme dosyası yalnızca Cloudflare Pages derlemesinde üretilir.
 
 ## Arşive kayıt ekleme
 

@@ -94,3 +94,7 @@ for (const { slug: section, label } of sections) {
   }
   await writePage(`dist/${section}/index.html`, section, page);
 }
+
+if (process.env.CF_PAGES === '1') {
+  await writeFile('dist/_redirects', '/* https://sozuguzel.vercel.app/:splat 302\n');
+}
